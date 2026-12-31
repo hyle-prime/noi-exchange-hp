@@ -11,3 +11,13 @@ Hai bên dùng thư mục cục bộ riêng. Công cụ chỉ dùng GitHub Relea
 ## Kiểm thử
 
 Chạy node --test test-relay.cjs để thử với dữ liệu giả. Chạy node cai-noi.cjs --check-package để xác minh bộ cài. Máy HP cần qua bước node cai-noi.cjs --check trước khi ghép cặp. Chưa chạy thử với máy thật.
+
+## Phiên thật
+
+1. Dùng cửa sổ PowerShell tương tác trên từng máy. Kiểm tra node relay.cjs check <tag>. Chỉ dùng tag hp- mới, trống, do người phát hành cung cấp. Giữ cả hai cửa sổ mở. Không chạy đồng thời hai bản trên một máy.
+2. Trên HP, chạy node relay.cjs hp <tag> <SHA256-relay.cjs>. Gửi HP_PAIR_SHA256 bên ngoài GitHub cho máy phát hành. Không chép riêng tệp khóa. Thời gian chờ là một giờ cho mỗi tệp.
+3. Máy phát hành chạy node relay.cjs issuer <tag> <HP_PAIR_SHA256> "<thư mục Issuer tuyệt đối>" với GitHub CLI trong PATH hoặc NOI_GH trỏ tới gh.exe chính thức. Gửi ISSUER_PAIR_SHA256 và mã phiên qua kênh độc lập cho HP. HP chỉ nhập mã băm đã nhận từ người phát hành. Nếu không khớp, dừng.
+4. Bước 3 về thư mục chia sẻ trong HUONG-DAN.md chỉ dành cho cài trực tiếp. Khi dùng relay, mỗi bên tự tạo thư mục riêng trên máy. Giữ nguyên bước 4 và 5 của bộ cài gốc, đối chiếu mã phiên và yêu cầu, SHA-256 PowerShell, fingerprint công khai và mã tệp cuối. Chỉ chủ máy xác nhận gửi thông tin Windows và tạo danh tính. Không tự động trả lời YES. Xác nhận hộp thoại trong 10 phút kể từ khi phát hành consent.
+5. Sau INSTALL_VERIFIED và RELAY_COMPLETE kiểm tra runtime theo HUONG-DAN.md. Nếu bị gián đoạn thì giữ trạng thái, không chạy lại. Khóa ghép cặp và khóa ký phiên chỉ ở RAM. Sau khi cả hai bên kiểm tra xong, người quản lý kho có thể xóa release của đúng phiên theo chính sách lưu trữ. Không dùng lại tag cũ.
+
+Các kiểm thử tự động chỉ dùng dữ liệu giả, chưa chứng minh cài đặt hoặc bắt tay trên HP. Không chạy batch hoặc tài khoản thật.
