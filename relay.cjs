@@ -22,9 +22,13 @@ function gh(...args){
  if(r.status!==0)throw Error('GitHub CLI failed ('+args.slice(0,2).join(' ')+'). Check gh auth status and connectivity.');
  return r.stdout.trim();
 }
+function checkRepo(m){
+ assert(m.id===repoId && m.visibility==='PUBLIC','Wrong repository or visibility');
+ assert(['ADMIN','MAINTAIN','WRITE'].includes(m.viewerPermission),'Uploading requires GitHub write access. Run gh auth login --hostname github.com --web with an authorized account.');
+}
 function guard(){
  const m=JSON.parse(gh('repo','view',repo,'--json','id,visibility,viewerPermission'));
- assert(m.id===repoId && m.visibility==='PRIVATE' && ['ADMIN','MAINTAIN','WRITE'].includes(m.viewerPermission),'Expected private repository with write access');
+ checkRepo(m);
 }
 function releases(tag){
  const info=JSON.parse(gh('release','view',tag,'-R',repo,'--json','tagName,assets,isDraft'));
@@ -151,7 +155,7 @@ async function main(){
  assert(!more.length&&/^hp-[0-9a-f]{24}$/.test(tag),'Invalid session');
  guard();
  const issuer=role==='issuer';
- if(role==='check'){assert(!pin);releases(tag);console.log('PRIVATE_REPO_OK');return}
+ if(role==='check'){assert(!pin);releases(tag);console.log('PUBLIC_REPO_WRITE_OK');return}
  assert((issuer&&issuerPath&&p.isAbsolute(issuerPath)&&fs.statSync(p.join(issuerPath,'issue.mjs')).isFile())||(!issuerPath&&role==='hp'));
  assert(/^[0-9a-f]{64}$/.test(pin),'Expected SHA256 of peer key or relay file');
  const cache=folder(),dir=p.join(cache,'exchange');fs.mkdirSync(dir);
@@ -190,5 +194,5 @@ async function main(){
   console.log('RELAY_COMPLETE. Verify runtime separately.');
  }finally{key.fill(0);if(!ended)console.error('Relay interrupted. Stop the waiting installer with Ctrl+C. Do not restart provisioning blindly.')}
 }
-module.exports={pair,shared,transfer,asset,folder,guard,relay,flow};
+module.exports={checkRepo,pair,shared,transfer,asset,folder,guard,relay,flow};
 if(require.main===module)main().catch(e=>{console.error('STOP',e.message);process.exitCode=1});

@@ -1,16 +1,21 @@
 # Nối cho HP qua GitHub
 
-Kho riêng tư dành cho máy HP và máy phát hành. Dùng GitHub CLI đã đăng nhập trên từng máy. Máy HP cần quyền ghi vào Releases. Không gửi token, mật khẩu, khóa riêng, SID hay tệp của phiên qua chat, Git hoặc thư mục đồng bộ.
+Tải kho công khai bằng Git trong thư mục mới. Không cần đăng nhập để tải hoặc kiểm tra. Dùng Node.js 24 x64 trên Windows, Git, Windows PowerShell 5.1 và tar của Windows. Giữ nguyên C:\AutomationBundle ở main b1a032d và bản v16.
 
-## Cách kết nối
+~~~powershell
+git clone https://github.com/hyle-prime/noi-exchange-hp.git
+cd noi-exchange-hp
+node cai-noi.cjs --check-package
+node cai-noi.cjs --check
+~~~
 
-Cài GitHub CLI từ GitHub CLI chính thức nếu thiếu. Kiểm tra gh auth status trên máy, giữ kín thông tin đăng nhập. Khi cần hãy dùng gh auth login --hostname github.com --web trên máy đó. Tải kho bằng gh repo clone hyle-prime/noi-exchange-hp trong thư mục mới, kiểm tra commit và mã SHA-256 nhận riêng trước khi chạy. Dùng tài khoản Windows thông thường, Node.js 24 x64 trong Program Files. Giữ nguyên C:\AutomationBundle ở main b1a032d. Gói Target có SHA-256 b1ebee7b030159a81ea858bad313aa8f162f13140a8ff16769c5f3569e8a5f37.
+Đối chiếu commit với máy phát hành trước khi chạy. SHA-256 của Noi-Target.zip là b1ebee7b030159a81ea858bad313aa8f162f13140a8ff16769c5f3569e8a5f37. Chạy node --test test-relay.cjs để thử với dữ liệu giả.
 
-Hai bên dùng thư mục cục bộ riêng. Công cụ chỉ dùng GitHub Releases để chuyển khóa công khai ghép cặp và các tệp được mã hóa theo phiên. Tên tệp, dung lượng, thời điểm và tài khoản tải lên hiển thị với người có quyền đọc repo. Giữ repo riêng tư. Không chép bộ Issuer vào đây. Không dùng thư mục chung hoặc mở cổng mạng.
+## Ghép cặp
 
-## Kiểm thử
+GitHub yêu cầu tài khoản có quyền ghi để tải lên Releases. Cả hai máy cần GitHub CLI đăng nhập khi ghép cặp. Nếu cần, dùng gh auth login --hostname github.com --web ngay trên máy đó. Không gửi mật khẩu hoặc token cho người khác.
 
-Chạy node --test test-relay.cjs để thử với dữ liệu giả. Chạy node cai-noi.cjs --check-package để xác minh bộ cài. Máy HP cần qua bước node cai-noi.cjs --check trước khi ghép cặp. Chưa chạy thử với máy thật.
+Mọi người đều có thể thấy khóa ghép cặp công khai, tên tệp, thời điểm, dung lượng, tài khoản tải lên và tải bản mã. Công cụ mã hóa dữ liệu phiên trước khi tải lên. Khóa riêng ở trên máy. Không tải lên tệp gốc, thư mục phiên, thông tin tài khoản Windows, SID, vault hay bộ Issuer. Không dùng thư mục đồng bộ. Dùng tag mới trống được cấp cho đúng phiên và đối chiếu các mã qua kênh độc lập.
 
 ## Phiên thật
 

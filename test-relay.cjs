@@ -74,3 +74,9 @@ test('two isolated endpoint folders process the entire protocol in order', {time
  await Promise.all([simulate(),...endpoints.map(({dir,cache},i)=>relay(tag,i===0,i===0?x:y,dir,cache,()=>{},mock))]);
  assert.deepEqual(order,expected);
 });
+test('public relay requires the pinned repository and a writer',()=>{
+ const {checkRepo}=require('./relay.cjs');
+ const m={id:'R_kgDOWpBR1g',visibility:'PUBLIC',viewerPermission:'WRITE'};
+ for(const viewerPermission of ['WRITE','MAINTAIN','ADMIN'])checkRepo({...m,viewerPermission});
+ for(const patch of [{id:'another'},{visibility:'PRIVATE'},{viewerPermission:'READ'},{viewerPermission:null}])assert.throws(()=>checkRepo({...m,...patch}));
+});
